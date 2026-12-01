@@ -1,0 +1,1 @@
+La documentación del análisis de correos con el modelo público, autenticación y auditoría en PostgreSQL se encuentra en [phishing-api.md](phishing-api.md). La colección ejecutable está en `postman/collections/phishing_public_model.json`.

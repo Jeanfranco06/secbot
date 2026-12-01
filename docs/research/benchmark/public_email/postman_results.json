@@ -1,0 +1,248 @@
+{
+  "scope": "Production email router, real JWT, native isolated PostgreSQL 16.14; no full RAG run",
+  "summary": {
+    "iterations": {
+      "executed": 1,
+      "errors": 0
+    },
+    "executedRequests": {
+      "executed": 8,
+      "errors": 0
+    },
+    "prerequestScripts": {
+      "executed": 3,
+      "errors": 0
+    },
+    "postresponseScripts": {
+      "executed": 8,
+      "errors": 0
+    },
+    "tests": {
+      "executed": 37,
+      "failed": 0,
+      "passed": 37,
+      "skipped": 0
+    },
+    "timeStats": {
+      "responseAverage": 40.875,
+      "responseMin": 8,
+      "responseMax": 137,
+      "responseStandardDeviation": 39.07184888125977
+    }
+  },
+  "executions": [
+    {
+      "name": "PostgreSQL health",
+      "status": 200,
+      "response_ms": 53,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "status": "passed"
+        },
+        {
+          "name": "PostgreSQL 16",
+          "status": "passed"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "Unauthenticated request",
+      "status": 401,
+      "response_ms": 8,
+      "tests": [
+        {
+          "name": "Authentication enforced",
+          "status": "passed"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "Empty content",
+      "status": 422,
+      "response_ms": 32,
+      "tests": [
+        {
+          "name": "Reject sender-only input",
+          "status": "passed"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "Oversized content",
+      "status": 422,
+      "response_ms": 28,
+      "tests": [
+        {
+          "name": "Input length enforced",
+          "status": "passed"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "Public phishing email",
+      "status": 200,
+      "response_ms": 137,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "status": "passed"
+        },
+        {
+          "name": "trained public model",
+          "status": "passed"
+        },
+        {
+          "name": "source revision",
+          "status": "passed"
+        },
+        {
+          "name": "audited analysis identifier",
+          "status": "passed"
+        },
+        {
+          "name": "measured processing time",
+          "status": "passed"
+        },
+        {
+          "name": "not calibrated",
+          "status": "passed"
+        },
+        {
+          "name": "explanation reconstructs score",
+          "status": "passed"
+        },
+        {
+          "name": "Phishing detected",
+          "status": "passed"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "Public legitimate email",
+      "status": 200,
+      "response_ms": 42,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "status": "passed"
+        },
+        {
+          "name": "trained public model",
+          "status": "passed"
+        },
+        {
+          "name": "source revision",
+          "status": "passed"
+        },
+        {
+          "name": "audited analysis identifier",
+          "status": "passed"
+        },
+        {
+          "name": "measured processing time",
+          "status": "passed"
+        },
+        {
+          "name": "not calibrated",
+          "status": "passed"
+        },
+        {
+          "name": "explanation reconstructs score",
+          "status": "passed"
+        },
+        {
+          "name": "Legitimate classified",
+          "status": "passed"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "Out of vocabulary abstention",
+      "status": 200,
+      "response_ms": 14,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "status": "passed"
+        },
+        {
+          "name": "trained public model",
+          "status": "passed"
+        },
+        {
+          "name": "source revision",
+          "status": "passed"
+        },
+        {
+          "name": "audited analysis identifier",
+          "status": "passed"
+        },
+        {
+          "name": "measured processing time",
+          "status": "passed"
+        },
+        {
+          "name": "not calibrated",
+          "status": "passed"
+        },
+        {
+          "name": "explanation reconstructs score",
+          "status": "passed"
+        },
+        {
+          "name": "Abstention is explicit",
+          "status": "passed"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "Repeated request provenance",
+      "status": 200,
+      "response_ms": 13,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "status": "passed"
+        },
+        {
+          "name": "trained public model",
+          "status": "passed"
+        },
+        {
+          "name": "source revision",
+          "status": "passed"
+        },
+        {
+          "name": "audited analysis identifier",
+          "status": "passed"
+        },
+        {
+          "name": "measured processing time",
+          "status": "passed"
+        },
+        {
+          "name": "not calibrated",
+          "status": "passed"
+        },
+        {
+          "name": "explanation reconstructs score",
+          "status": "passed"
+        },
+        {
+          "name": "New audit id for each request",
+          "status": "passed"
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "run_error": null
+}

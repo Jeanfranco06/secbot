@@ -1,7 +1,7 @@
 """Motor de análisis heurístico y forense de correos sospechosos y anti-phishing."""
 import re
 from typing import Optional
-from app.services import ioc_parser
+from app.services import ioc_parser, phishing_model
 
 # Palabras de urgencia / coerción psicológica
 URGENCY_KEYWORDS = [
@@ -126,11 +126,39 @@ def analyze_email(sender: str, subject: str, body: str) -> dict:
             "Como buena práctica, verifique siempre que los enlaces comiencen con HTTPS y correspondan al dominio oficial.",
         ]
 
+    heuristic_score = risk_score
+    trained = phishing_model.analyze(f"{subject} {body}")
+    # Statistical score is explicitly uncalibrated. Heuristic evidence remains
+    # separate and never silently changes the trained model's prediction.
+    if trained['abstained']:
+        risk_score = None
+        verdict = 'EVIDENCIA INSUFICIENTE'
+        verdict_level = 'warning'
+        recommendations = ['Solicite revisión humana: el texto contiene pocos términos conocidos por el modelo.']
+    else:
+        risk_score = round(trained['phishing_probability'] * 100)
+        if risk_score >= 65:
+            verdict, verdict_level = 'PHISHING CRÍTICO', 'danger'
+        elif risk_score >= 35:
+            verdict, verdict_level = 'CORREO SOSPECHOSO', 'warning'
+        else:
+            verdict, verdict_level = 'PROBABLEMENTE LEGÍTIMO', 'success'
+        if trained['label'] == 'phishing':
+            recommendations = ['No interactúe con los enlaces ni adjuntos hasta una revisión humana.',
+                               'Verifique el remitente por un canal independiente y reporte el mensaje a Seguridad.']
+        else:
+            recommendations = ['El resultado estadístico no certifica que el correo sea seguro.',
+                               'Verifique remitente, enlaces y adjuntos antes de actuar.']
     return {
         "risk_score": risk_score,
         "verdict": verdict,
         "verdict_level": verdict_level,
         "red_flags": red_flags,
+        "analysis_mode": "trained_public_email_nb",
+        "trained_model": trained,
+        "heuristic_score": heuristic_score,
+        "iocs": {key: [i['value'] for i in raw_iocs if i['type'] == typ]
+                 for key, typ in [('urls', 'url'), ('ips', 'ip'), ('domains', 'domain')]},
         "sender_analysis": {
             "sender": sender,
             "domain": sender_domain,

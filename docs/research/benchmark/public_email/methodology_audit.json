@@ -1,0 +1,37 @@
+{
+  "checks_passed": true,
+  "reference_library": "scikit-learn 1.7.2",
+  "purpose": "Independent arithmetic and implementation verification; not a new model comparison",
+  "source_training_results_sha256": "2b82b512cc728f2acd989228a3b06e49aafdf81ec7fa588dba4ac044797d4931",
+  "vocabulary_terms": 20000,
+  "development_n": 13910,
+  "test_n": 3476,
+  "fold_classes": [
+    {
+      "phishing": 1718,
+      "legitimate": 2920
+    },
+    {
+      "phishing": 1717,
+      "legitimate": 2919
+    },
+    {
+      "phishing": 1717,
+      "legitimate": 2919
+    }
+  ],
+  "maximum_log_weight_difference": 1.7763568394002505e-15,
+  "maximum_explanation_sum_error": 1.1368683772161603e-13,
+  "all_test_predictions_match_reference": true,
+  "all_test_metrics_match_reference": true,
+  "selected_alpha": 0.1,
+  "macro_f1": 0.9765572227883785,
+  "article_decision": "Retain essential equations, parameters and measured results; keep checklist audit outside manuscript",
+  "limitations": [
+    "One architecture with three alpha configurations, not three different model families",
+    "No R2 or RMSE for categorical labels in this experiment",
+    "Reported inference timing excludes detailed explanation and HTTP/database work",
+    "No interruption-recovery benchmark or explanation user study was performed",
+    "No external or Spanish-language evaluation was performed"
+  ]
+}

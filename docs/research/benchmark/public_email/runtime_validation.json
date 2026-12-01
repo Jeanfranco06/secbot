@@ -1,0 +1,19 @@
+{
+  "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+  "dependencies": {
+    "fastapi": "0.136.1",
+    "pydantic": "2.13.3",
+    "sqlalchemy": "2.0.49",
+    "psycopg": "3.3.9",
+    "pytest": "8.4.2"
+  },
+  "unit_tests": {
+    "passed": 6,
+    "failed": 0,
+    "command": "python -m pytest tests/research/test_public_phishing.py -q"
+  },
+  "frontend_build": "npm run build: passed",
+  "scope": "Email router and PostgreSQL, not a full Docker/RAG deployment",
+  "postman_cli": "1.80.0",
+  "processor": "13th Gen Intel(R) Core(TM) i9-13900H"
+}

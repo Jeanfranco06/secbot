@@ -1,0 +1,51 @@
+{
+  "_id": "6ad728d7390a2161b0130921",
+  "id": "sahith002/phishing-email-dataset",
+  "author": "sahith002",
+  "sha": "536179437b7d5ffc709cd003e3d063f07223affe",
+  "lastModified": "2026-10-20T08:39:51.000Z",
+  "private": false,
+  "gated": false,
+  "disabled": false,
+  "tags": [
+    "task_categories:text-classification",
+    "language:en",
+    "license:lgpl-3.0",
+    "size_categories:10K<n<100K",
+    "format:csv",
+    "modality:text",
+    "library:datasets",
+    "library:pandas",
+    "library:polars",
+    "library:mlcroissant",
+    "region:us"
+  ],
+  "description": "\n\t\n\t\t\n\t\n\t\n\t\tPhishing Email Dataset\n\t\n\nThis dataset on Hugging Face is a direct copy of the 'Phishing Email Detection' dataset from Kaggle, shared under the GNU Lesser General Public License 3.0. The dataset was originally created by the user 'Cyber Cop' on Kaggle.  For complete details, including licensing and usage information, please visit the original Kaggle page.\n",
+  "downloads": 44,
+  "likes": 0,
+  "cardData": {
+    "license": "lgpl-3.0",
+    "language": [
+      "en"
+    ],
+    "task_categories": [
+      "text-classification"
+    ],
+    "size_categories": [
+      "10K<n<100K"
+    ]
+  },
+  "siblings": [
+    {
+      "rfilename": ".gitattributes"
+    },
+    {
+      "rfilename": "Phishing_Email.csv"
+    },
+    {
+      "rfilename": "README.md"
+    }
+  ],
+  "createdAt": "2026-10-20T08:39:51.000Z",
+  "usedStorage": 81507915
+}

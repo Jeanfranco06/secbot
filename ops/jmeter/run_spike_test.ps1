@@ -3,6 +3,8 @@ $ErrorActionPreference = "Stop"
 
 $jmeterJar = "C:\jmeter\bin\ApacheJMeter.jar"
 $jmxPlan = "ops\jmeter\secbot_login_stress.jmx"
+$loginProperties = "ops\local-validation\jmeter-user.properties"
+if (-not (Test-Path -LiteralPath $loginProperties)) { throw "Configure login_body en $loginProperties antes de ejecutar pruebas de login." }
 $runsDir = "ops\jmeter\runs"
 
 Write-Host "=========================================================================="
@@ -19,6 +21,7 @@ $argsList = @(
     "-jar", $jmeterJar,
     "-n",
     "-t", $jmxPlan,
+    "-q", $loginProperties,
     "-l", $jtlFile,
     "-e",
     "-o", $reportDir,

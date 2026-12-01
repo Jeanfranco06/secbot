@@ -18,6 +18,10 @@ dist-widget/
 /.ruff_cache/
 /.mypy_cache/
 __pycache__/
+.venv-research/
+ops/local-validation/
+docs/research/benchmark/public_email/*.csv
+docs/research/benchmark/public_email/partitions.jsonl
 *.py[cod]
 
 # Nested environments and dependency caches

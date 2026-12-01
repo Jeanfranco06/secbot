@@ -7,7 +7,7 @@ from app import models, schemas
 from app.database import get_db
 from app.auth import get_current_user
 from app.config import settings
-from app.services import rag, classifier, tickets, pii, prompt_guard, notification, phishing_analyzer
+from app.services import rag, classifier, tickets, pii, prompt_guard, notification
 from app.services.audit import log_action
 from app.ratelimit import limit_chat
 from app import observability
@@ -168,22 +168,3 @@ def get_chat(
             for m in msgs
         ],
     }
-
-
-class EmailAnalysisPayload(schemas.BaseModel):
-    sender: str = ""
-    subject: str = ""
-    body: str = ""
-
-
-@router.post("/analyze-email")
-def analyze_suspicious_email(
-    payload: EmailAnalysisPayload,
-    user: models.User = Depends(get_current_user),
-):
-    """Analiza heurísticamente un correo sospechoso detectando vectores de phishing y suplantación."""
-    return phishing_analyzer.analyze_email(
-        sender=payload.sender,
-        subject=payload.subject,
-        body=payload.body,
-    )

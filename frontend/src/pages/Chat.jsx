@@ -201,8 +201,8 @@ export default function Chat() {
 
 
   const handleAnalyzeEmail = async () => {
-    if (!emailForm.sender.trim() && !emailForm.body.trim()) {
-      toast.error('Ingresa al menos el remitente o el cuerpo del correo.');
+    if (!emailForm.subject.trim() && !emailForm.body.trim()) {
+      toast.error('Ingresa al menos el asunto o el cuerpo del correo.');
       return;
     }
     setAnalyzing(true);
@@ -210,7 +210,7 @@ export default function Chat() {
     try {
       const res = await chatApi.analyzeEmail(emailForm);
       setAnalysisResult(res);
-      toast.success('Análisis heurístico completado');
+      toast.success('Análisis completado');
     } catch (e) {
       toast.error(e.message || 'Error al analizar el correo');
     } finally {
@@ -238,12 +238,12 @@ export default function Chat() {
 
   const sendEmailReportToChat = (result) => {
     if (!result) return;
-    const reportPrompt = `He recibido un correo sospechoso y lo analicé con la herramienta heurística anti-phishing.
+    const reportPrompt = `He recibido un correo sospechoso y lo analicé con el clasificador de correos y sus señales heurísticas complementarias.
 Remitente: ${emailForm.sender || 'No especificado'}
 Asunto: ${emailForm.subject || 'Sin asunto'}
-Veredicto del Analizador: ${result.verdict} (Riesgo: ${result.risk_score}/100)
+Veredicto del Analizador: ${result.verdict} (Puntaje estadístico no calibrado: ${result.risk_score ?? 'sin evidencia suficiente'}/100)
 Evidencias detectadas:
-${(result.red_flags || []).map((f) => `- [${f.severity}] ${f.name}: ${f.detail}`).join('\n')}
+${(result.red_flags || []).map((f) => typeof f === 'string' ? `- ${f}` : `- [${f.severity}] ${f.name}: ${f.detail}`).join('\n')}
 
 Por favor, asesórame sobre las medidas de contención según nuestras normativas internas y si debo reportar un ticket P1/P2.`;
     setPhishingModalOpen(false);
@@ -555,23 +555,23 @@ Por favor, asesórame sobre las medidas de contención según nuestras normativa
             <Button
               variant="primary"
               onClick={handleAnalyzeEmail}
-              disabled={analyzing || (!emailForm.sender && !emailForm.body)}
+              disabled={analyzing || (!emailForm.subject.trim() && !emailForm.body.trim())}
             >
               {analyzing ? <Spinner size="sm" /> : <Icon name="shield-check" size={16} />}
-              <span>{analyzing ? 'Inspeccionando correo...' : 'Ejecutar Análisis Heurístico'}</span>
+              <span>{analyzing ? 'Inspeccionando correo...' : 'Analizar correo'}</span>
             </Button>
           </div>
 
           {analysisResult && (
-            <div className={`phishing-results-card verdict-${analysisResult.verdict === 'PHISHING CRÍTICO' ? 'critical' : analysisResult.verdict === 'CORREO SOSPECHOSO' ? 'warning' : 'safe'}`}>
+            <div className={`phishing-results-card verdict-${analysisResult.verdict_level === 'danger' ? 'critical' : analysisResult.verdict_level === 'warning' ? 'warning' : 'safe'}`}>
               <div className="phishing-result-header">
                 <div className="verdict-badge-box">
-                  <span className="verdict-title">VEREDICTO HEURÍSTICO:</span>
+                  <span className="verdict-title">RESULTADO DEL ANÁLISIS:</span>
                   <span className="verdict-tag">{analysisResult.verdict}</span>
                 </div>
                 <div className="risk-score-box">
-                  <span className="score-number">{analysisResult.risk_score}</span>
-                  <span className="score-scale">/100 Riesgo</span>
+                  <span className="score-number">{analysisResult.risk_score ?? '—'}</span>
+                  <span className="score-scale">/100 Puntaje estadístico</span>
                 </div>
               </div>
 
@@ -579,28 +579,40 @@ Por favor, asesórame sobre las medidas de contención según nuestras normativa
                 <div
                   className="risk-meter-fill"
                   style={{
-                    width: `${analysisResult.risk_score}%`,
+                    width: `${analysisResult.risk_score ?? 0}%`,
                     backgroundColor:
-                      analysisResult.risk_score >= 70
+                      analysisResult.risk_score >= 65
                         ? 'var(--c-danger, #ef4444)'
-                        : analysisResult.risk_score >= 40
+                        : analysisResult.risk_score >= 35
                         ? 'var(--c-warning, #f59e0b)'
                         : 'var(--c-mint, #10b981)',
                   }}
                 />
               </div>
 
+              {analysisResult.trained_model && (
+                <div className="phishing-flags-section">
+                  <p>Modelo entrenado con correos públicos en inglés. Su desempeño en español no está validado.</p>
+                  <p>El puntaje no es una probabilidad calibrada ni certifica que el correo sea seguro.</p>
+                  {analysisResult.trained_model.top_contributions?.length > 0 && (
+                    <p>Términos que influyeron en el resultado: {analysisResult.trained_model.top_contributions.map((item) =>
+                      `${item.term} (${item.contribution >= 0 ? '+' : ''}${item.contribution.toFixed(2)})`).join(', ')}.
+                      Los valores positivos favorecen phishing y los negativos favorecen correo legítimo.</p>
+                  )}
+                </div>
+              )}
+
               {analysisResult.red_flags && analysisResult.red_flags.length > 0 && (
                 <div className="phishing-flags-section">
                   <h4>🚩 Indicadores de Amenaza Detectados ({analysisResult.red_flags.length}):</h4>
                   <div className="flags-list">
                     {analysisResult.red_flags.map((flag, idx) => (
-                      <div key={idx} className={`flag-item flag-${flag.severity.toLowerCase()}`}>
+                      <div key={idx} className={`flag-item flag-${(flag.severity ?? 'medio').toLowerCase()}`}>
                         <div className="flag-head">
-                          <span className="flag-severity">{flag.severity}</span>
-                          <span className="flag-name">{flag.name}</span>
+                          <span className="flag-severity">{flag.severity ?? 'REVISAR'}</span>
+                          <span className="flag-name">{flag.name ?? 'Señal heurística'}</span>
                         </div>
-                        <p className="flag-detail">{flag.detail}</p>
+                        <p className="flag-detail">{flag.detail ?? flag}</p>
                       </div>
                     ))}
                   </div>

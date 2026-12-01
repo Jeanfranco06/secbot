@@ -16,6 +16,7 @@ from app.routers import (
 )
 from app.routers import sso as sso_router
 from app.routers import jwks as jwks_router
+from app.routers import email_analysis
 
 log = logging.getLogger(__name__)
 
@@ -76,6 +77,7 @@ observability.setup_tracing(app)
 # Routers
 app.include_router(auth.router)
 app.include_router(chat.router)
+app.include_router(email_analysis.router)
 app.include_router(chat_ws.router)
 app.include_router(tickets.router)
 app.include_router(admin.router)
